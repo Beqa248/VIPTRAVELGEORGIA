@@ -1,4 +1,5 @@
 "use client";
+import { track } from "../../lib/analytics";
 
 import { useId, useState } from "react";
 import { localizedPath } from "../../lib/localizedPath";
@@ -104,7 +105,7 @@ export default function TourCatalog({ tours }) {
               <div className={styles.filters} role="search" aria-label={copy.search}>
                 <div>
                   <label htmlFor={id + "-query"}>{copy.search}</label>
-                  <input id={id + "-query"} type="search" value={query} placeholder={copy.placeholder} onChange={(event) => setQuery(event.target.value)} />
+                  <input id={id + "-query"} type="search" value={query} placeholder={copy.placeholder} onChange={(event) => setQuery(event.target.value)} onBlur={()=>{if(query.trim())track("tour_search");}} />
                 </div>
                 <div>
                   <label htmlFor={id + "-duration"}>{copy.duration}</label>

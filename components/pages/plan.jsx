@@ -1,4 +1,5 @@
 "use client";
+import { track } from "../../lib/analytics";
 import { useEffect, useMemo, useState } from "react";
 import { useLanguage } from "../site-context";
 import styles from "./plan.module.css";
@@ -58,7 +59,7 @@ export default function Page() {
     `Additional requests: ${notes.trim() || "None"}`
   ].join("\n"), [name, selected, custom, start, length, people, car, season, dates, notes]);
   const canSend = !!name.trim() && (selected.length > 0 || custom);
-  const send = () => { if (canSend) window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer"); };
+  const send = () => { if (canSend) { track("planner_request"); window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer"); } };
   const copy = async () => { try { await navigator.clipboard.writeText(message); setCopied(true); } catch { setCopied(false); } };
   const toggle = title => setSelected(old => old.includes(title) ? old.filter(x => x !== title) : [...old, title]);
 

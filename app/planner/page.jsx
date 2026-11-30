@@ -1,6 +1,7 @@
 // @ts-nocheck
 'use client';
 import LocalizedAnchor from "../../components/LocalizedAnchor";
+import { track } from "../../lib/analytics";
 import { useState } from 'react';
 import { useLanguage } from '../../components/site-context';
 import { Shell, card, field, button } from '../../lib/ui';
@@ -13,6 +14,7 @@ export default function Planner() {
         if (!r.ok)
             throw Error(data.error || 'Could not generate itinerary');
         setResult(data);
+        track("planner_generated");
     }
     catch (e) {
         setError(e.message);

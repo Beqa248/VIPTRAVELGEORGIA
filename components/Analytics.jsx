@@ -1,21 +1,48 @@
 "use client";
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { track, GA_ID, publicPage } from '../lib/analytics';
+import { track, GA_ID, META_ID, META_CONSENT, consent, initMeta, publicPage } from '../lib/analytics';
 import { useLanguage } from './site-context';
-const copy={en:['Allow anonymous website analytics?','Accept','Decline','Analytics settings'],ka:['დავუშვათ ვებსაიტის ანალიტიკა?','თანხმობა','უარი','ანალიტიკის პარამეტრები'],ru:['Разрешить аналитику сайта?','Принять','Отклонить','Настройки аналитики'],he:['לאפשר ניתוח שימוש באתר?','אישור','דחייה','הגדרות ניתוח']};
+const copy = {
+ en:['Privacy settings','Optional Google analytics','Optional Meta advertising measurement (Facebook & Instagram)','Allow all','Decline all','Save choices','Meta receives browsing and interaction data if enabled. You can change your choices anytime.'],
+ ka:['კონფიდენციალურობის პარამეტრები','Google-ის არასავალდებულო ანალიტიკა','Meta-ს რეკლამის არასავალდებულო გაზომვა (Facebook და Instagram)','ყველას დაშვება','ყველაზე უარი','არჩევანის შენახვა','თანხმობის შემთხვევაში Meta იღებს საიტის გამოყენებისა და ინტერაქციის მონაცემებს. არჩევანის შეცვლა ნებისმიერ დროს შეგიძლიათ.'],
+ ru:['Настройки конфиденциальности','Необязательная аналитика Google','Необязательное измерение рекламы Meta (Facebook и Instagram)','Разрешить всё','Отклонить всё','Сохранить выбор','При согласии Meta получает данные о посещениях и действиях на сайте. Вы можете изменить выбор в любое время.'],
+ he:['הגדרות פרטיות','ניתוח שימוש אופציונלי של Google','מדידת פרסום אופציונלית של Meta (Facebook ו-Instagram)','אישור הכול','דחיית הכול','שמירת בחירה','אם תאשרו, Meta תקבל נתוני גלישה ופעילות באתר. ניתן לשנות את הבחירה בכל עת.']
+};
 export default function Analytics(){
- const pathname=usePathname(); const {lang}=useLanguage(); const [choice,setChoice]=useState(null); const [open,setOpen]=useState(false);
- const [title,yes,no,settings]=copy[lang]||copy.en;
- useEffect(()=>{try{setChoice(localStorage.getItem('vtg-analytics')||'unset')}catch{setChoice('unset')}},[]);
- useEffect(()=>{if(!GA_ID||choice!=='yes'||!publicPage())return;
- window['ga-disable-'+GA_ID]=false;
- if(!window.__vtgGA){window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments)};window.gtag('js',new Date());window.gtag('config',GA_ID,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false});window.__vtgGA=true;const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(GA_ID);document.head.appendChild(s);}
- const url=location.origin+location.pathname; if(window.__vtgLastPage!==url){window.__vtgLastPage=url;track('page_view');}
- const click=e=>{const a=e.target.closest?.('a[href]');if(!a)return;const href=a.getAttribute('href')||'';if(/^https:\/\/(wa\.me|api\.whatsapp\.com)\//i.test(href))track('whatsapp_click');else if(href.startsWith('tel:'))track('phone_click');else if(href.startsWith('mailto:'))track('email_click');};document.addEventListener('click',click,true);return()=>{document.removeEventListener('click',click,true);window['ga-disable-'+GA_ID]=true;};
- },[choice,pathname,lang]);
- function choose(v){try{localStorage.setItem('vtg-analytics',v)}catch{}window['ga-disable-'+GA_ID]=v!=='yes';if(v==='no'){window.__vtgLastPage=null;for(const c of document.cookie.split(';')){const k=c.split('=')[0].trim();if(/^_ga(?:_|$)/.test(k)){for(const d of ['', '; domain='+location.hostname,'; domain=.viptravelgeorgia.com'])document.cookie=k+'=; Max-Age=0; path=/'+d;}}}setChoice(v);setOpen(false);}
- if(!GA_ID||choice===null||/^\/(?:en\/|ka\/|ru\/|he\/)?admin(?:\/|$)/.test(pathname||''))return null;
- const panel={position:'fixed',bottom:16,insetInlineStart:16,zIndex:30,maxWidth:'min(360px, calc(100vw - 32px))',background:'#fff',color:'#153D35',padding:16,border:'1px solid #b9c9bf',borderRadius:12,boxShadow:'0 4px 20px #0002',fontSize:14};
- return choice==='unset'||open?<aside aria-label={settings} style={panel}><p style={{margin:'0 0 12px'}}>{title}</p><div style={{display:'flex',gap:8}}><button type="button" onClick={()=>choose('yes')} style={{background:'#153D35',color:'#fff',padding:'8px 16px',borderRadius:6}}>{yes}</button><button type="button" onClick={()=>choose('no')} style={{background:'#fff',color:'#153D35',padding:'8px 16px',border:'1px solid #153D35',borderRadius:6}}>{no}</button></div></aside>:<button type="button" onClick={()=>setOpen(true)} style={{display:'block',margin:'8px auto',fontSize:12,background:'transparent',color:'#153D35',textDecoration:'underline',border:0}}>{settings}</button>;
+ const pathname=usePathname(); const {lang}=useLanguage();
+ const [choices,setChoices]=useState(null); const [draft,setDraft]=useState({ga:false,meta:false}); const [open,setOpen]=useState(false);
+ const [title,gaLabel,metaLabel,yes,no,save,description]=copy[lang]||copy.en;
+ useEffect(()=>{const ga=consent('vtg-analytics'),meta=consent(META_CONSENT);setChoices({ga,meta});setDraft({ga:ga==='yes',meta:meta==='yes'});},[]);
+ useEffect(()=>{
+  if(!choices||!publicPage())return;
+  const url=location.origin+location.pathname;
+  if(GA_ID && choices.ga==='yes'){
+   window['ga-disable-'+GA_ID]=false;
+   if(!window.__vtgGA){window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments)};window.gtag('js',new Date());window.gtag('config',GA_ID,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false});window.__vtgGA=true;const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(GA_ID);document.head.appendChild(s);}
+  }
+  window.__vtgMetaAllowed=choices.meta==='yes';
+  if(window.__vtgMetaAllowed) initMeta();
+  // Track each provider independently when consent changes or navigation occurs.
+  const gaNew=GA_ID && choices.ga==='yes' && window.__vtgLastPage!==url;
+  const metaNew=choices.meta==='yes' && window.__vtgMetaLastPage!==url;
+  if(gaNew){window.__vtgLastPage=url;window.gtag('event','page_view',{page_location:url,page_referrer:'',page_title:document.title});}
+  if(metaNew && window.__vtgMeta){window.__vtgMetaLastPage=url;window.fbq('trackSingle',META_ID,'PageView');if(/^\/(?:en\/|ka\/|ru\/|he\/)?(?:tour|experiences|transfers|recent-tours)\/[^/]+/.test(location.pathname))window.fbq('trackSingle',META_ID,'ViewContent');}
+  const click=e=>{const a=e.target.closest?.('a[href]');if(!a)return;const href=a.getAttribute('href')||'';if(/^https:\/\/(wa\.me|api\.whatsapp\.com)\//i.test(href))track('whatsapp_click');else if(href.startsWith('tel:'))track('phone_click');else if(href.startsWith('mailto:'))track('email_click');};
+  document.addEventListener('click',click,true);return()=>{document.removeEventListener('click',click,true);window.__vtgMetaAllowed=false;if(window.__vtgMeta)window.fbq('consent','revoke');if(GA_ID)window['ga-disable-'+GA_ID]=true;};
+ },[choices,pathname]);
+ function choose(ga,meta){
+  const next={ga:ga?'yes':'no',meta:meta?'yes':'no'};
+  try{localStorage.setItem('vtg-analytics',next.ga);localStorage.setItem(META_CONSENT,next.meta);}catch{}
+  if(GA_ID)window['ga-disable-'+GA_ID]=!ga;
+  window.__vtgMetaAllowed=meta;
+  if(!meta){window.__vtgMetaLastPage=null;if(window.__vtgMeta)window.fbq('consent','revoke');}
+  if(!ga)window.__vtgLastPage=null;
+  for(const c of document.cookie.split(';')){const k=c.split('=')[0].trim();if((!ga&&/^_ga(?:_|$)/.test(k))||(!meta&&/^_fb[pc]$/.test(k))){for(const d of ['', '; domain='+location.hostname,'; domain=.viptravelgeorgia.com'])document.cookie=k+'=; Max-Age=0; path=/'+d;}}
+  setChoices(next);setDraft({ga,meta});setOpen(false);
+ }
+ if(!choices||/^\/(?:en\/|ka\/|ru\/|he\/)?admin(?:\/|$)/.test(pathname||''))return null;
+ const panel={position:'fixed',bottom:16,insetInlineStart:16,zIndex:30,maxWidth:'min(380px, calc(100vw - 32px))',background:'#fff',color:'#153D35',padding:16,border:'1px solid #b9c9bf',borderRadius:12,boxShadow:'0 4px 20px #0002',fontSize:14};
+ const btn={background:'#fff',color:'#153D35',padding:'8px 12px',border:'1px solid #153D35',borderRadius:6};
+ return choices.meta==='unset'||(GA_ID&&choices.ga==='unset')||open?<aside aria-label={title} style={panel}><strong>{title}</strong><p style={{margin:'8px 0'}}>{description} <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener noreferrer">Meta Privacy Policy</a></p>{GA_ID&&<label style={{display:'flex',gap:8,marginBottom:8}}><input type="checkbox" checked={draft.ga} onChange={e=>setDraft({...draft,ga:e.target.checked})}/>{gaLabel}</label>}<label style={{display:'flex',gap:8,marginBottom:12}}><input type="checkbox" checked={draft.meta} onChange={e=>setDraft({...draft,meta:e.target.checked})}/>{metaLabel}</label><div style={{display:'flex',gap:8,flexWrap:'wrap'}}><button type="button" style={btn} onClick={()=>choose(!!GA_ID,true)}>{yes}</button><button type="button" style={btn} onClick={()=>choose(false,false)}>{no}</button><button type="button" style={btn} onClick={()=>choose(!!GA_ID&&draft.ga,draft.meta)}>{save}</button></div></aside>:<button type="button" onClick={()=>setOpen(true)} style={{display:'block',margin:'8px auto',fontSize:12,background:'transparent',color:'#153D35',textDecoration:'underline',border:0}}>{title}</button>;
 }

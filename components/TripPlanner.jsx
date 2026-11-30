@@ -1,4 +1,5 @@
 "use client";
+import { track } from "../lib/analytics";
 import LocalizedAnchor from "./LocalizedAnchor";
 import { useMemo, useState } from "react";
 import { useLanguage } from "./site-context";
@@ -60,7 +61,7 @@ export default function TripPlanner({ hideIntro = false, hideFootnote = false })
       </div>
       <div className={styles.rule}/><h3>{t("planInt")}</h3><p className={styles.hint}>Select as many as you like</p>
       <div className={styles.interests}>{options.map((o,i)=><button key={o.key} type="button" className={`${styles.interest} ${interests.includes(o.key)?styles.selected:""}`} aria-pressed={interests.includes(o.key)} onClick={()=>toggle(o.key)}><span className={styles.interestTop}><span className={styles.emoji}>{o.icon}</span><span className={styles.check}>{interests.includes(o.key)?"✓":"○"}</span></span><span>{t(`pi${i+1}`) || o.label}</span></button>)}</div>
-      <button className={styles.discover} type="button" onClick={()=>setSearched(true)} disabled={loading}>{loading ? "Loading tours…" : t("planBtn")} <span>→</span></button>
+      <button className={styles.discover} type="button" onClick={()=>{setSearched(true);track("tour_search");}} disabled={loading}>{loading ? "Loading tours…" : t("planBtn")} <span>→</span></button>
       {searched && <div className={styles.results} aria-live="polite"><h3>{matches.length?"Recommended trips for you":"Let's create your perfect route"}</h3><p className={styles.hint}>{loadError?"Tour recommendations are temporarily unavailable. You can still request a custom itinerary.":matches.length?"Explore current published tours that match your interests, or request a personalized itinerary.":"No published tour currently matches your selected interests and trip duration. You can request a custom itinerary."}</p>{matches.length>0&&<div className={styles.resultGrid}>{matches.map(tour=><a key={tour.slug} href={localizedPath(lang, tourHref(tour))} className={styles.result}>{tour.cover_url?<img src={tour.cover_url} alt={tour.title} loading="lazy"/>:<div className={styles.resultPlaceholder}>Explore Georgia</div>}<span><strong>{tour.title}</strong><small>{tour.duration} {tour.duration===1?"day":"days"} · View tour details →</small></span></a>)}</div>}<div className={styles.custom}><div><strong>Want something more personal?</strong><p>Get a route tailored to your dates, group, and interests.</p></div><div className={styles.customActions}><a href={`/${lang}/custom-tour?days=${days}&travelers=${people}&interests=${encodeURIComponent(options.filter(o=>interests.includes(o.key)).map(o=>o.label).join(", "))}`} className={styles.customLink}>Build custom itinerary →</a><a href={whatsapp} target="_blank" rel="noopener noreferrer" className={styles.whatsapp}>Ask on WhatsApp</a></div></div></div>}
     </div>{!hideFootnote && <p className={styles.footnote}>✓ Private tours &nbsp; · &nbsp; ✓ Flexible itineraries &nbsp; · &nbsp; ✓ Local driver-guide</p>}
   </div></section>;
