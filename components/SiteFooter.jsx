@@ -2,6 +2,7 @@
 import LocalizedAnchor from "./LocalizedAnchor";
 import styles from "./SiteFooter.module.css";
 import Image from "next/image";
+import { useLanguage } from "./site-context";
 
 const icons = {
   instagram: <><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></>,
@@ -15,7 +16,7 @@ const socials = [
   {name:"WhatsApp",icon:"whatsapp",href:"https://wa.me/995558176108"},
   {name:"Telegram",icon:"telegram",href:"https://t.me/SubTravelGeorgia"}
 ];
-export default function SiteFooter(){return <footer className={styles.footer}>
+export default function SiteFooter(){const {lang}=useLanguage();const privacy=({en:"Privacy settings",ka:"კონფიდენციალურობის პარამეტრები",ru:"Настройки конфиденциальности",he:"הגדרות פרטיות"})[lang]||"Privacy settings";return <footer className={styles.footer}>
   <div className={styles.inner}>
     <div className={styles.main}>
       <div className={styles.brandColumn}>
@@ -27,6 +28,6 @@ export default function SiteFooter(){return <footer className={styles.footer}>
       <div className={styles.quickInfo}><h3>Travel with us</h3><p>Private tours</p><p>Flexible itineraries</p><p>Hotel assistance</p><p>Airport transfers</p></div>
       <div className={styles.contactBlock}><h3>Contact us 24/7</h3><div className={styles.contactDetails}><a href="tel:+995558176108">+995 558 17 61 08</a><a href="mailto:SubTravelGeorgia@gmail.com">SubTravelGeorgia@gmail.com</a></div><div className={styles.socials}>{socials.map(s=><a key={s.name} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`Open ${s.name}`} title={s.name}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{icons[s.icon]}</svg></a>)}</div></div>
     </div>
-    <div className={styles.bottom}><p>© {new Date().getFullYear()} VIPToursGeorgia. All rights reserved.</p><span>Private tours · Airport transfers · Custom itineraries</span></div>
+    <div className={styles.bottom}><p>© {new Date().getFullYear()} VIPToursGeorgia. All rights reserved.</p><span>Private tours · Airport transfers · Custom itineraries</span><button type="button" onClick={()=>window.dispatchEvent(new Event("vtg-privacy-open"))} style={{background:"transparent",color:"#F5F4EE",border:0,textDecoration:"underline",cursor:"pointer",fontSize:12,padding:4}}>{privacy}</button></div>
   </div>
 </footer>}
