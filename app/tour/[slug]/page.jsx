@@ -86,7 +86,7 @@ export default async function CustomTourPage({ params }) {
       <div className={styles.wrap}>
         <a href={localizedPath(lang, "/tours")} className={styles.back}>{direction} {labels.back}</a>
         <div className={styles.hero}>
-          {tour.cover_url && <img src={tour.cover_url} alt={title} fetchPriority="high" />}
+          {tour.cover_url && <img data-tour-preview="true" style={{cursor:"zoom-in"}} src={tour.cover_url} alt={title} fetchPriority="high" />}
           <div className={styles.intro}>
             <span>{tour.duration_days} {tour.duration_days === 1 ? labels.day : labels.days} · {tour.category}</span>
             <h1><TranslatedText text={tour.title} translations={tour.translations} field="title" /></h1>
@@ -110,9 +110,9 @@ export default async function CustomTourPage({ params }) {
         {photos.length > 0 && (
           <section>
             <h2>{labels.gallery}</h2>
-            <div className={styles.gallery}>
+            <div className={styles.gallery} data-tour-gallery="true">
               {photos.map((url, index) => (
-                <img key={url} src={url} alt={`${title} — ${labels.gallery} ${index + 1}`} loading="lazy" decoding="async" />
+                <img style={{cursor:"zoom-in"}} key={url} src={url} alt={`${title} — ${labels.gallery} ${index + 1}`} loading="lazy" decoding="async" />
               ))}
             </div>
           </section>

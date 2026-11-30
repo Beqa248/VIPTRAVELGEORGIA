@@ -55,7 +55,7 @@ function TourCard({ tour, copy }) {
   const duration = Number(tour.duration_days);
   return (
     <article className={styles.card}>
-      <div className={styles.cover}>
+      <div className={styles.cover} data-tour-preview="true" style={{cursor:"zoom-in"}}>
         <CardPhoto src={tour.cover_url} sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 820px) 46vw, (max-width: 1220px) 30vw, 440px" />
       </div>
       <div className={styles.cardBody}>

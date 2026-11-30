@@ -7,7 +7,7 @@ export default function GalleryLightbox() {
   const [index, setIndex] = useState(0);
   useEffect(() => {
     function onClick(event) {
-      const image = event.target.closest(".gal img, .gallery img, .pic img");
+      const image = event.target.closest(".gal img, .gallery img, .pic img, [data-tour-gallery] img, [data-tour-preview] img, img[data-tour-preview]");
       const backgroundCard = !image && event.target.closest(".card .pic");
       if (backgroundCard) {
         const css = backgroundCard.style.backgroundImage || window.getComputedStyle(backgroundCard).backgroundImage;
@@ -16,11 +16,12 @@ export default function GalleryLightbox() {
         return;
       }
       if (!image) return;
-      const gallery = image.closest(".gal, .gallery") || image.parentElement;
-      const sources = [...gallery.querySelectorAll("img")].map(x => ({src:x.currentSrc || x.src,alt:x.alt})).filter(x=>x.src);
+      const gallery = image.closest(".gal, .gallery, [data-tour-gallery]") || (image.matches("img[data-tour-preview]") ? null : image.parentElement);
+      const images = gallery ? [...gallery.querySelectorAll("img")] : [image];
+      const sources = images.map(x => ({src:x.dataset.fullPhoto || x.currentSrc || x.src,alt:x.alt})).filter(x=>x.src);
       if (!sources.length) return;
       setPhotos(sources);
-      setIndex(Math.max(0,[...gallery.querySelectorAll("img")].indexOf(image)));
+      setIndex(Math.max(0,images.indexOf(image)));
     }
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
