@@ -7,13 +7,13 @@
   background: #153d35;
   color: #f5f4ee;
   border-top: 2px solid #d9b76b;
-  padding: 32px clamp(24px, 4vw, 72px) 20px;
+  padding: 32px 0 20px;
   font-family: system-ui, sans-serif;
 }
 
 .inner {
-  width: 100%;
-  max-width: 1540px;
+  width: 95%;
+  max-width: none;
   margin: 0 auto;
   box-sizing: border-box;
 }
@@ -227,6 +227,8 @@
   .footer {
     padding: 28px 22px 18px;
   }
+
+  .inner { width: 100%; }
 
   .main {
     grid-template-columns: minmax(0, 1fr);
