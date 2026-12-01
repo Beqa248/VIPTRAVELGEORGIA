@@ -62,7 +62,15 @@ function itineraryParts(value) {
 export default async function CustomTourPage({ params }) {
   const [{ slug }, requestHeaders] = await Promise.all([params, headers()]);
   const tour = await getPublishedTour(slug);
-  if (!tour) notFound();
+  if (!tour) {
+    const db = getPublicDb();
+    const { data: alias } = db ? await db.from("tour_slug_redirects").select("tour_id").eq("old_slug", slug).maybeSingle() : { data: null };
+    if (alias) {
+      const { data: target } = await db.from("custom_tours").select("slug").eq("id", alias.tour_id).eq("published", true).eq("archived", false).maybeSingle();
+      if (target && target.slug !== slug) permanentRedirect(localizedPath(getLocale(requestHeaders.get("x-vtg-locale")), `/tour/${target.slug}`));
+    }
+    notFound();
+  }
 
   const db = getPublicDb();
   const { data: pricing } = db
