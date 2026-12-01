@@ -49,7 +49,7 @@ export default function ContactForm({ initialTour = "" }) {
       track("generate_lead", tours.some(tour => tour.title === d.tour) ? "tour" : "contact");
       setNotice(result.confirmed ? "Your request was received. Check your email for confirmation." : "Your request was received. We will contact you directly.");
       if (whatsapp) {
-        const body = [`VIPToursGeorgia inquiry`, `Name: ${d.name}`, `Email: ${d.email}`, `Tour or service: ${d.tour}`, `Vehicle: ${d.vehicle}`, `Dates/group: ${d.dates}`, `Message: ${d.message}`].join("\n");
+        const body = [`VIPTripsGeorgia inquiry`, `Name: ${d.name}`, `Email: ${d.email}`, `Tour or service: ${d.tour}`, `Vehicle: ${d.vehicle}`, `Dates/group: ${d.dates}`, `Message: ${d.message}`].join("\n");
         window.location.href = `https://wa.me/${PHONE}?text=${encodeURIComponent(body)}`;
       } else { form.reset(); setChosenTour(null); }
     } catch (error) { setNotice(error.message || "Unable to confirm submission. Please contact us directly."); }

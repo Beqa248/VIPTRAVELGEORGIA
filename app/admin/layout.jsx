@@ -1,5 +1,5 @@
 export const metadata = {
-  title: "Admin | VIPToursGeorgia",
+  title: "Admin | VIPTripsGeorgia",
   robots: { index: false, follow: false },
 };
 
