@@ -1,3 +1,4 @@
+import { localTravelGuides } from "../../lib/localTravelGuides";
 import {getRecentTours,recentPath} from "../../lib/recentTours";
 import {getLandingPages,ready} from "../../lib/landingPages";
 import {getTransfers} from "../../lib/transfers";
@@ -59,6 +60,7 @@ export async function GET(request) {
 
   const languageSets = new Map();
   const paths = new Map(INDEXABLE_PAGE_PATHS.map(path => [path, null]));
+  for (const slug of Object.keys(localTravelGuides)) { const path = `/guides/${slug}`; paths.set(path,null); languageSets.set(path,["en"]); }
   for (const trip of await getRecentTours()) {
     const path = recentPath(trip.id);
     paths.set(path, validDate(trip.updated_at || trip.created_at));

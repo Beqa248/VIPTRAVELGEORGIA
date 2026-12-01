@@ -13,7 +13,9 @@ export function middleware(request) {
     pathname === "/sitemap.xml" ||
     pathname === "/robots.txt"
   ) {
-    return NextResponse.next();
+    const response = NextResponse.next();
+    if (/^\/admin(?:\/|$)/.test(pathname)) response.headers.set("X-Robots-Tag", "noindex, nofollow");
+    return response;
   }
 
   const segments = pathname.split("/").filter(Boolean);
@@ -21,10 +23,10 @@ export function middleware(request) {
 
   if (!LANGS.has(lang)) {
     const preferred = request.cookies.get("vtg-locale")?.value;
-    const chosen = LANGS.has(preferred) ? preferred : "en";
+    const chosen = pathname === "/" && LANGS.has(preferred) ? preferred : "en";
     url.pathname = "/" + chosen + (pathname === "/" ? "" : pathname);
-    const redirect = NextResponse.redirect(url, 307);
-    redirect.headers.set("Cache-Control", "private, no-store");
+    const redirect = NextResponse.redirect(url, pathname === "/" ? 307 : 308);
+    if (pathname === "/") redirect.headers.set("Cache-Control", "private, no-store");
     return redirect;
   }
 

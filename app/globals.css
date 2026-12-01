@@ -11,7 +11,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 .logo{font:700 18px system-ui,sans-serif;color:var(--acc);text-decoration:none}
 .lang button{border:1px solid var(--bd);background:var(--card);color:var(--fg);padding:5px 9px;font:600 12px system-ui;cursor:pointer;margin-left:4px;border-radius:6px}
 .lang button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
-.hero{padding:110px 0 80px;min-height:430px;display:flex;align-items:flex-end;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(8,45,70,.42)),url(/images/photo-001.jpg) center/cover no-repeat,#1d3a32;color:#fff}.hero h1{text-shadow:0 2px 12px rgba(0,0,0,.45)}.hero p{text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.hero{padding:110px 0 80px;min-height:430px;display:flex;align-items:flex-end;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(8,45,70,.42)),url(/images/tours-caucasus-hero.webp) center/cover no-repeat,#1d3a32;color:#fff}.hero h1{text-shadow:0 2px 12px rgba(0,0,0,.45)}.hero p{text-shadow:0 1px 8px rgba(0,0,0,.5)}
 .hero h1{font-size:clamp(30px,7vw,52px);line-height:1.1;margin:0 0 14px}
 .hero p{max-width:560px;font-size:18px;opacity:.92;margin:0 0 24px}
 .btn{display:inline-block;background:var(--acc);color:#fff;text-decoration:none;padding:12px 22px;border-radius:8px;font-weight:600;border:0;font-size:16px;cursor:pointer}
@@ -504,7 +504,7 @@ body:has(.adminSubRoot) .vtg-shell { min-height:0!important; }
 @media(max-width:600px){.rgrid .rtile b.vtg-region-title{font-size:clamp(36px,9vw,46px) !important;}}
 
 /* Cinematic hero treatment on existing Home and Georgia Highlights imagery. */
-.vtg-shell [data-p="home"] > .hero {background-image:linear-gradient(90deg,rgba(9,43,34,.91) 0%,rgba(9,43,34,.61) 43%,rgba(9,43,34,.09) 100%),url(/images/photo-001.jpg)!important;background-position:center,center 52%!important;background-size:cover!important;min-height:clamp(380px,32vw,510px)!important;padding:65px 0 55px!important;}
+.vtg-shell [data-p="home"] > .hero {background-image:linear-gradient(90deg,rgba(9,43,34,.91) 0%,rgba(9,43,34,.61) 43%,rgba(9,43,34,.09) 100%),url(/images/tours-caucasus-hero.webp)!important;background-position:center,center 52%!important;background-size:cover!important;min-height:clamp(380px,32vw,510px)!important;padding:65px 0 55px!important;}
 .vtg-shell [data-p="home"] > .hero::before {background:transparent!important;}
 .vtg-shell [data-p="travel"] .banner#bn-highlights {min-height:clamp(350px,27vw,445px)!important;background-position:center 54%!important;}
 .vtg-shell [data-p="travel"] .banner#bn-highlights::before {background:linear-gradient(90deg,rgba(8,38,31,.83) 0%,rgba(8,38,31,.43) 47%,rgba(8,38,31,.06) 100%)!important;}
