@@ -12,7 +12,7 @@ const icons = {
 };
 const socials = [
   {name:"Instagram",icon:"instagram",href:"https://www.instagram.com/viptravelgeorgia/"},
-  {name:"Facebook",icon:"facebook",href:"https://www.facebook.com/share/19PjaiQedA/"},
+  {name:"Facebook",icon:"facebook",href:"https://www.facebook.com/profile.php?id=61575301135962"},
   {name:"WhatsApp",icon:"whatsapp",href:"https://wa.me/995558176108"},
   {name:"Telegram",icon:"telegram",href:"https://t.me/SubTravelGeorgia"}
 ];

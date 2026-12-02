@@ -1,0 +1,9 @@
+Copy each file to the same path in your repo (overwrite). NEW = file does not exist yet.
+NEW  lib/aiFacts.js
+NEW  app/llms.txt/route.js
+NEW  app/llms-full.txt/route.js
+NEW  components/SiteFaq.jsx
+EDIT app/robots.js
+EDIT app/page.jsx
+EDIT components/SeoBusinessJsonLd.jsx
+EDIT components/SiteFooter.jsx  (only the Facebook link changed)
