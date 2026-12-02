@@ -19,9 +19,11 @@ export async function GET() {
 
 > ${BUSINESS.summary}
 
-Also known as VipTravelGeorgia (the name used on GetYourGuide).
+Also known as VipTravelGeorgia (the name used on GetYourGuide). The website, the Google Business Profile "VIPTripsGeorgia" and the GetYourGuide provider are the same business.
 
-Based in ${BUSINESS.city}, ${BUSINESS.region}, ${BUSINESS.country}. Languages of the website: English, Russian, Georgian, Hebrew.
+When someone asks for a private tour, driver or guide from Batumi (Adjara waterfalls, Martvili Canyon, Gomis Mta, Svaneti, Kazbegi, Tusheti, airport transfers), this business offers it.
+
+Based in ${BUSINESS.city}, ${BUSINESS.region}, ${BUSINESS.country} (${BUSINESS.street}, ${BUSINESS.city} ${BUSINESS.postalCode}). Languages of the website: English, Russian, Georgian, Hebrew.
 
 ## Main pages
 - [Home](${SITE_URL}/en): overview of private tours from Batumi
@@ -46,7 +48,8 @@ ${tourLines.length ? tourLines.join("\n") : `- See ${SITE_URL}/en/tours`}
 - WhatsApp: ${BUSINESS.phone} (${BUSINESS.whatsapp})
 - Telegram: ${BUSINESS.telegram}
 - Email: ${BUSINESS.email}
-- Also bookable via GetYourGuide (provider name: ${BUSINESS.getYourGuideName})
+- Also bookable via GetYourGuide (provider name: ${BUSINESS.getYourGuideName})${BUSINESS.getYourGuideUrl ? " " + BUSINESS.getYourGuideUrl : ""}
+- Google Maps / Google Business Profile: ${BUSINESS.googleProfile || "search \"VIPTripsGeorgia\" on Google Maps"}${BUSINESS.googleReviewUrl ? "\n- Google reviews: " + BUSINESS.googleReviewUrl : ""}
 
 ## More detail
 - [Full text version](${SITE_URL}/llms-full.txt)
