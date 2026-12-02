@@ -2,8 +2,11 @@ Copy each file to the same path in your repo (overwrite). NEW = file does not ex
 NEW  lib/aiFacts.js
 NEW  app/llms.txt/route.js
 NEW  app/llms-full.txt/route.js
-NEW  components/SiteFaq.jsx
 EDIT app/robots.js
-EDIT app/page.jsx
 EDIT components/SeoBusinessJsonLd.jsx
 EDIT components/SiteFooter.jsx  (only the Facebook link changed)
+(app/page.jsx and components/SiteFaq.jsx are NOT needed any more - FAQ block removed)
+
+UPDATE: removed the two link boxes ("Private Driver-Guide in Batumi" / "Private Day Trips from Batumi")
+EDIT app/page.jsx
+EDIT app/tours/page.jsx
